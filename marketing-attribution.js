@@ -17,7 +17,8 @@
     if(!allowed())return null;
     let x=read();
     if(!x){
-      const campaign_key=initial.searchParams.get('utm_campaign')||'',channel=initial.searchParams.get('utm_source')||'',content_key=initial.searchParams.get('utm_content')||'';
+      const campaign_key=initial.searchParams.get('utm_campaign')||'',source=initial.searchParams.get('utm_source')||'',content_key=initial.searchParams.get('utm_content')||'';
+      const channel=source==='fb'?'facebook':source==='ig'?'instagram':source;
       if(!/^rhm_\d{4}-\d{2}-\d{2}$/.test(campaign_key)||!['facebook','instagram','tiktok'].includes(channel)||!/^[a-zA-Z0-9_-]{1,80}$/.test(content_key))return null;
       x={session_id:crypto.randomUUID(),campaign_key,channel,content_key,captured_at:new Date().toISOString(),expires_at:Date.now()+30*86400000};
       try{localStorage.setItem(KEY,JSON.stringify(x));}catch{return null;}
