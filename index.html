@@ -85,6 +85,56 @@
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
             background: rgba(236, 72, 153, 0.8);
         }
+#checkout-explainer-modal .page{max-width:440px;margin:auto;padding:20px 18px 22px}
+#checkout-explainer-modal .brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+#checkout-explainer-modal .brand-name{font-size:17px;font-weight:800;letter-spacing:-.3px}
+#checkout-explainer-modal .brand-name span{color:#67e8f9}
+#checkout-explainer-modal .preview{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#b5c3d6;border:1px solid #39465b;border-radius:20px;padding:5px 8px}
+#checkout-explainer-modal .panel{border:1px solid rgba(103,232,249,.25);border-radius:24px;padding:22px 20px 14px;background:linear-gradient(155deg,rgba(23,36,57,.97),rgba(10,18,33,.98));box-shadow:0 20px 70px #0005}
+#checkout-explainer-modal .step{display:flex;align-items:center;gap:8px;color:#a7f3d0;font-size:12px;font-weight:650;margin-bottom:15px}
+#checkout-explainer-modal .check{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#063c35;color:#a7f3d0;font-size:14px}
+#checkout-explainer-modal .step small{color:#8294ac;font-size:12px;margin-left:auto}
+#checkout-explainer-modal h1{font-size:27px;line-height:1.22;letter-spacing:-.8px;margin:0 0 8px;font-weight:800}
+#checkout-explainer-modal .intro{font-size:16px;line-height:1.5;color:#cbd5e1;margin:0 0 18px}
+#checkout-explainer-modal .offer{padding:16px 18px;border:1px solid #22d3ee55;border-radius:16px;background:linear-gradient(125deg,#0b3347,#12233e);margin-bottom:18px}
+#checkout-explainer-modal .offer-title{color:#a5f3fc;font-size:14px;font-weight:700;margin:0 0 5px}
+#checkout-explainer-modal .today{display:flex;align-items:baseline;gap:10px;margin-bottom:5px}
+#checkout-explainer-modal .today strong{font-size:35px;font-weight:800;letter-spacing:-1px;line-height:1.15}
+#checkout-explainer-modal .today span{color:#cbd5e1;font-size:13px}
+#checkout-explainer-modal .renewal{font-size:15px;margin:0;line-height:1.5}
+#checkout-explainer-modal .renewal strong{color:#fff}
+#checkout-explainer-modal .start{color:#b4c6d9;font-size:13px;line-height:1.5;margin:10px 0 0;padding-top:10px;border-top:1px solid #67e8f926}
+#checkout-explainer-modal .why{margin-bottom:14px}
+#checkout-explainer-modal .why h2{font-size:15px;margin:0 0 7px;font-weight:700;display:flex;gap:8px;align-items:center}
+#checkout-explainer-modal .why svg{color:#67e8f9;flex:none}
+#checkout-explainer-modal .why p{font-size:14px;color:#cbd5e1;line-height:1.55;margin:0}
+#checkout-explainer-modal .cancel{font-size:14px;line-height:1.55;color:#e2e8f0;margin:0 0 4px}
+#checkout-explainer-modal .cancel strong{color:#fff}
+#checkout-explainer-modal details{margin-bottom:15px}
+#checkout-explainer-modal summary{color:#67e8f9;font-size:14px;font-weight:650;list-style:none;padding:9px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+#checkout-explainer-modal summary::-webkit-details-marker{display:none}
+#checkout-explainer-modal .chevron{transition:transform .18s}
+#checkout-explainer-modal details[open] .chevron{transform:rotate(180deg)}
+#checkout-explainer-modal .help{padding:12px 13px;border:1px solid #334155;border-radius:12px;background:#060d1b55;color:#d4deeb;font-size:14px;line-height:1.6}
+#checkout-explainer-modal .help p{margin:0}
+#checkout-explainer-modal .help p+p{margin-top:8px}
+#checkout-explainer-modal .next{display:flex;width:100%;align-items:center;justify-content:center;gap:9px;border:1px solid #f472b670;border-radius:13px;padding:15px 9px;background:linear-gradient(100deg,#db2777,#a52cd3);color:#fff;font-size:14px;font-weight:750;box-shadow:0 6px 24px #a21caf25;min-height:54px}
+#checkout-explainer-modal .next:hover{filter:brightness(1.1)}
+#checkout-explainer-modal .later{display:block;width:100%;padding:13px 8px 7px;border:0;background:none;color:#b2c2d6;font-size:13px}
+#checkout-explainer-modal .foot{font-size:11px;line-height:1.6;color:#8da0b8;text-align:center;margin:15px 20px 0}
+        #checkout-explainer-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(2,6,23,.82);backdrop-filter:blur(8px);color:#f8fafc;}
+        #checkout-explainer-modal[hidden]{display:none}
+        #checkout-explainer-modal .page{width:100%;max-width:440px;margin:0;padding:0;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain}
+        #checkout-explainer-modal .brand{margin:0 6px 12px}
+        #checkout-explainer-modal .brand-name{font-size:17px;font-weight:800}
+        #checkout-explainer-modal .brand-name span{color:#67e8f9}
+        #checkout-explainer-modal .ce-close{border:0;background:transparent;color:#a5f3fc;font-size:26px;line-height:1;min-width:40px;min-height:40px;cursor:pointer}
+        #checkout-explainer-modal button:focus-visible,#checkout-explainer-modal summary:focus-visible{outline:3px solid #67e8f9;outline-offset:3px}
+        #checkout-explainer-modal .next:disabled{opacity:.6;cursor:wait}
+        #checkout-explainer-modal .ce-message{font-size:13px;line-height:1.5;text-align:center;margin:8px 0 0}
+        #checkout-explainer-modal .ce-message:empty{display:none}
+        @media(max-width:350px){#checkout-explainer-modal .panel{padding:18px 16px 12px}#checkout-explainer-modal h1{font-size:25px}#checkout-explainer-modal .next{font-size:13px}}
+
     </style>
 </head>
 <body class="min-h-screen text-white font-sans antialiased flex flex-col justify-between">
@@ -405,6 +455,37 @@
             </form>
             <div id="register-message" aria-live="polite" class="text-center text-xs mt-4"></div>
         </div>
+    </div>
+
+    <!-- Owner-approved explanation, after account creation and before checkout. -->
+    <div id="checkout-explainer-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-explainer-title" onkeydown="handleCheckoutExplainerKey(event)">
+      <div class="page" tabindex="-1">
+    <header class="brand"><div class="brand-name">Focielemzések<span>.com</span></div><button class="ce-close" type="button" onclick="closeCheckoutExplainer()" aria-label="Bezárás">&times;</button></header>
+    <section class="panel" aria-labelledby="checkout-explainer-title">
+      <div class="step"><span class="check" aria-hidden="true">✓</span> Fiók létrehozva <small>2. lépés / 2</small></div>
+      <h1 id="checkout-explainer-title">A fiókod elkészült.</h1>
+      <p class="intro">Próbáld ki az elemzéseket<br>3 napig díjmentesen!</p>
+      <div class="offer">
+        <p class="offer-title">3 napos díjmentes próba</p>
+        <div class="today"><strong>Ma 0 Ft</strong><span>előfizetési díj</span></div>
+        <p class="renewal">Utána <strong>7 999 Ft/hó</strong>,<br>automatikus megújulással.</p>
+        <p class="start">A próba a bankkártyás lépés<br>befejezésekor indul.</p>
+      </div>
+      <div class="why">
+        <h2><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 15h4"/></svg>Miért kérünk bankkártyát?</h2>
+        <p>A próba utáni előfizetéshez. A kártyaadatokat a Stripe biztonságos fizetési felületén adod meg.</p>
+      </div>
+      <p class="cancel"><strong>Ha a próba vége előtt lemondod,</strong> az első havidíjat nem számítjuk fel.</p>
+      <details id="checkout-explainer-help">
+        <summary>Hogyan tudom lemondani?<svg class="chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary>
+        <div class="help"><p>Bejelentkezés után a fiókodban válaszd az <strong>„Előfizetés kezelése / lemondása”</strong> gombot.</p><p>A megnyíló Stripe-felületen erősítsd meg a lemondást, még a próba vége előtt.</p></div>
+      </details>
+      <button class="next" id="checkout-explainer-continue" type="button" onclick="confirmRegistrationCheckout()">Tovább a bankkártyás lépéshez <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      <button class="later" id="checkout-explainer-later" type="button" onclick="closeCheckoutExplainer()">Most még átgondolom</button>
+      <p class="ce-message" id="checkout-explainer-message" role="status" aria-live="polite"></p>
+    </section>
+    <p class="foot">Az egyszeri próba a jogosult új felhasználóknak jár.</p>
+    </div>
     </div>
 
     <!-- Belépési / Fiókkezelési Modal -->
@@ -1360,6 +1441,11 @@ if (exactLeagueBadges[leagueConfig.key]) {
         let registrationBusy = false;
         let recoveryReady = false;
         let registrationOffer = 'initial';
+        let checkoutExplainerUserId = null;
+        let checkoutExplainerRevision = 0;
+        let checkoutExplainerBusy = false;
+        let checkoutExplainerPreviousFocus = null;
+        let checkoutExplainerPreviousOverflow = null;
         let ownerLoginBusy = false;
         let accountUiEpoch = 0;
         let accountUiUserId = null;
@@ -1450,6 +1536,7 @@ if (exactLeagueBadges[leagueConfig.key]) {
         function displaySignedIn(session) {
             const userId = typeof session?.user?.id === 'string' ? session.user.id : null;
             if (userId !== accountUiUserId) {
+                closeCheckoutExplainer(false);
                 accountUiUserId = userId;
                 accountUiEpoch++;
             }
@@ -1470,11 +1557,12 @@ if (exactLeagueBadges[leagueConfig.key]) {
                         ? 'Az előfizetési feltételek ellenőrzése folyamatban van. Kérjük, várj.'
                         : 'A Stripe-on bankkártya megadása kötelező. A 3 napos ingyenes próba a Stripe-lépés befejezésekor indul; utána 7 999 Ft/hó, automatikus megújulással. A próba vége előtt lemondhatod.';
             const submit = document.getElementById('register-submit');
-            submit.textContent = renewal ? 'Újraelőfizetés – 7 999 Ft/hó' : 'Regisztráció és Tovább';
+            submit.textContent = renewal ? 'Újraelőfizetés – 7 999 Ft/hó' : 'Fiók létrehozása és tovább';
             submit.disabled = registrationBusy || ['unknown', 'existing'].includes(kind);
         }
 
         async function openRegisterModal() {
+            closeCheckoutExplainer(false);
             document.getElementById('register-modal').classList.remove('hidden');
             authMessage('register-message', '');
             document.getElementById('reg-terms-check').checked = false;
@@ -1580,28 +1668,105 @@ if (exactLeagueBadges[leagueConfig.key]) {
             }
         }
 
-        async function startCheckout(session) {
+        function closeCheckoutExplainer(restoreFocus = true) {
+            const modal = document.getElementById('checkout-explainer-modal');
+            if (!modal) return;
+            const wasOpen = !modal.hidden;
+            modal.hidden = true;
+            checkoutExplainerUserId = null;
+            checkoutExplainerRevision++;
+            if (checkoutExplainerPreviousOverflow !== null) {
+                document.body.style.overflow = checkoutExplainerPreviousOverflow;
+                checkoutExplainerPreviousOverflow = null;
+            }
+            if (restoreFocus && wasOpen) {
+                const target = checkoutExplainerPreviousFocus?.getClientRects().length
+                    ? checkoutExplainerPreviousFocus
+                    : [...document.querySelectorAll('header button')].find(el => el.getClientRects().length);
+                target?.focus({preventScroll: true});
+            }
+        }
+
+        function openCheckoutExplainer(session) {
+            const modal = document.getElementById('checkout-explainer-modal');
+            checkoutExplainerPreviousFocus = document.activeElement;
+            checkoutExplainerUserId = session.user.id;
+            checkoutExplainerRevision++;
+            document.getElementById('checkout-explainer-help').open = false;
+            document.getElementById('checkout-explainer-continue').disabled = checkoutExplainerBusy;
+            authMessage('checkout-explainer-message', '');
+            if (checkoutExplainerPreviousOverflow === null) checkoutExplainerPreviousOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            modal.hidden = false;
+            modal.querySelector('.page').scrollTop = 0;
+            modal.querySelector('.page').focus({preventScroll: true});
+        }
+
+        function handleCheckoutExplainerKey(event) {
+            if (event.key === 'Escape') {
+                event.preventDefault(); event.stopPropagation(); closeCheckoutExplainer();
+            } else if (event.key === 'Tab') {
+                const focusable = [...document.querySelectorAll('#checkout-explainer-modal button, #checkout-explainer-modal summary')]
+                    .filter(el => !el.disabled && el.getClientRects().length);
+                const first = focusable[0], last = focusable[focusable.length - 1];
+                if (event.shiftKey && (!focusable.includes(document.activeElement) || document.activeElement === first)) {
+                    event.preventDefault(); last?.focus();
+                } else if (!event.shiftKey && (!focusable.includes(document.activeElement) || document.activeElement === last)) {
+                    event.preventDefault(); first?.focus();
+                }
+            }
+        }
+
+        async function confirmRegistrationCheckout() {
+            const modal = document.getElementById('checkout-explainer-modal');
+            if (checkoutExplainerBusy || modal.hidden || !checkoutExplainerUserId) return;
+            const userId = checkoutExplainerUserId, revision = checkoutExplainerRevision;
+            const isConfirmed = () => !modal.hidden && checkoutExplainerUserId === userId && checkoutExplainerRevision === revision;
+            checkoutExplainerBusy = true;
+            const button = document.getElementById('checkout-explainer-continue');
+            button.disabled = true;
+            try {
+                const session = await currentSession();
+                if (!isConfirmed()) return;
+                if (session?.user?.id !== userId) throw new Error('A munkamenet megváltozott. Jelentkezz be újra, majd folytasd a regisztrációt.');
+                await startCheckout(session, {messageId: 'checkout-explainer-message', isConfirmed});
+            } catch (error) {
+                if (isConfirmed()) authMessage('checkout-explainer-message', error.message, true);
+            } finally {
+                checkoutExplainerBusy = false;
+                button.disabled = false;
+            }
+        }
+
+        async function startCheckout(session, context = {}) {
+            const messageId = context.messageId || 'register-message';
+            if (context.isConfirmed && !context.isConfirmed()) return;
             if (await isSiteOwner(session)) {
                 closeRegisterModal();
                 return openLoginModal();
             }
             if (!document.getElementById('reg-private-person-check').checked || !document.getElementById('reg-terms-check').checked || !document.getElementById('reg-privacy-check').checked) {
-                authMessage('register-message', 'A szolgáltatás kizárólag magánszemélyeknek érhető el. A folytatáshoz jelöld be a magánszemélyi nyilatkozatot.', true);
+                authMessage(messageId, 'A szolgáltatás kizárólag magánszemélyeknek érhető el. A folytatáshoz jelöld be a magánszemélyi nyilatkozatot.', true);
                 return;
             }
-            authMessage('register-message', 'A biztonságos Stripe-oldal előkészítése…');
+            authMessage(messageId, 'A biztonságos Stripe-oldal előkészítése…');
             const { data, error } = await supabaseClient.functions.invoke('create-checkout', {
                 body: { terms_accepted: true, privacy_accepted: true, private_person_accepted: true }
             });
+            const latestSession = await currentSession();
+            if (latestSession?.user?.id !== session.user.id || (context.isConfirmed && !context.isConfirmed())) return;
             let response = data;
             if (error?.context && typeof error.context.json === 'function') {
                 try { response = await error.context.json(); } catch {}
             }
             if (response?.result === 'subscription_already_exists') {
-                authMessage('register-message', 'Ehhez a fiókhoz már tartozik előfizetés. A Fiók kezelése menüben ellenőrizheted.');
+                if (context.isConfirmed) { closeCheckoutExplainer(false); return openLoginModal(); }
+                authMessage(messageId, 'Ehhez a fiókhoz már tartozik előfizetés. A Fiók kezelése menüben ellenőrizheted.');
                 return;
             }
             if (['checkout_ready', 'checkout_completed'].includes(response?.result) && response.checkout_kind === 'renewal' && registrationOffer !== 'renewal') {
+                closeCheckoutExplainer(false);
+                document.getElementById('register-modal').classList.remove('hidden');
                 setRegistrationOffer('renewal');
                 document.getElementById('reg-terms-check').checked = false;
                 document.getElementById('reg-privacy-check').checked = false;
@@ -1610,6 +1775,7 @@ if (exactLeagueBadges[leagueConfig.key]) {
                 return;
             }
             if (response?.result === 'checkout_completed') {
+                closeCheckoutExplainer(false);
                 closeRegisterModal();
                 await showCheckoutResult('success');
                 return;
@@ -1668,7 +1834,23 @@ if (exactLeagueBadges[leagueConfig.key]) {
                 }
                 displaySignedIn(session);
                 creatingAccount = false;
-                await startCheckout(session);
+                if (await isSiteOwner(session)) {
+                    closeRegisterModal();
+                    return openLoginModal();
+                }
+                const row = await accountSubscription(session);
+                const current = await currentSession();
+                if (current?.user?.id !== session.user.id) throw new Error('A munkamenet megváltozott. Jelentkezz be újra.');
+                const ended = !!row?.stripe_subscription_id && ['canceled', 'incomplete_expired'].includes(row.status);
+                setRegistrationOffer(ended ? 'renewal' : row?.stripe_subscription_id ? 'existing' : 'initial');
+                if (registrationOffer === 'initial') {
+                    closeRegisterModal();
+                    openCheckoutExplainer(session);
+                } else if (registrationOffer === 'renewal') {
+                    await startCheckout(session);
+                } else {
+                    authMessage('register-message', 'Ehhez a fiókhoz már tartozik előfizetés. A Fiók kezelése menüben ellenőrizheted.');
+                }
             } catch (error) {
                 authMessage('register-message', creatingAccount ? authErrorMessage(error) : error.message, true);
             } finally {
@@ -1845,3 +2027,4 @@ if (exactLeagueBadges[leagueConfig.key]) {
     </script>
 </body>
 </html>
+
