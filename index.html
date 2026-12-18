@@ -9,6 +9,7 @@
     <script defer src="/marketing-attribution.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/single-session.js?v=20261218-1"></script>
     <!-- HTML-to-PDF Könyvtár -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
@@ -185,6 +186,7 @@
                 </button>
             </div>
         </header>
+        <div id="session-replaced-notice" role="status" aria-live="polite" class="hidden glass-panel rounded-2xl p-4 border border-cyan-500/40 text-sm text-cyan-100"></div>
         <div id="checkout-result" role="status" aria-live="polite" class="hidden glass-panel rounded-2xl p-4 border border-cyan-500/40 text-sm text-cyan-100"></div>
 
         <div id="catalog-load-message" role="status" class="hidden glass-panel rounded-2xl p-4 border border-cyan-500/40 text-sm text-cyan-100"></div>
@@ -598,6 +600,8 @@
 
 
         let analysisAccessUserId = null;
+        let analysisAccessSessionKey = null;
+        let webSessionGuard = null;
         let analysisAccessEpoch = 0;
         let analysisLoadToken = 0;
         let analysisExpiryTimer = null;
@@ -637,8 +641,10 @@
 
         function handleAnalysisSessionChange(session) {
             const nextUserId = typeof session?.user?.id === 'string' ? session.user.id : null;
-            if (!nextUserId || nextUserId !== analysisAccessUserId) {
+            const nextKey = window.FociSessionGuard.keyOf(session);
+            if (!nextUserId || nextUserId !== analysisAccessUserId || nextKey !== analysisAccessSessionKey) {
                 analysisAccessUserId = nextUserId;
+                analysisAccessSessionKey = nextKey;
                 clearProtectedAnalysis();
                 document.getElementById('analysis-access-modal')?.classList.add('hidden');
             }
@@ -767,6 +773,12 @@
         }
 
         window.addEventListener('pagehide', clearProtectedAnalysis);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) clearProtectedAnalysis();
+            else webSessionGuard?.checkNow().catch(() => {});
+        });
+        window.addEventListener('focus', () => webSessionGuard?.checkNow().catch(() => {}));
+        window.addEventListener('pageshow', () => webSessionGuard?.checkNow().catch(() => {}));
         window.addEventListener('focus', checkVisibleAnalysisExpiry);
         document.addEventListener('visibilitychange', checkVisibleAnalysisExpiry);
 
@@ -1004,8 +1016,7 @@
             try {
                 if (supabaseClient) {
                     try {
-                        const { data, error } = await supabaseClient.auth.getSession();
-                        displaySignedIn(error ? null : data?.session);
+                        displaySignedIn(await currentSession());
                     } catch { displaySignedIn(null); }
 
                     const { data: analyses, error } = await supabaseClient
@@ -1449,12 +1460,14 @@ if (exactLeagueBadges[leagueConfig.key]) {
         let ownerLoginBusy = false;
         let accountUiEpoch = 0;
         let accountUiUserId = null;
+        let accountUiSessionKey = null;
 
         function ownerEntryRequested() {
             return new URL(window.location.href).searchParams.get('owner') === '1';
         }
 
         async function isSiteOwner(session) {
+            if (session) await webSessionGuard.ensure(session);
             const userId = session?.user?.id;
             if (typeof userId !== 'string' || !userId || !session?.access_token) return false;
             const { data, error } = await supabaseClient.from('site_owners')
@@ -1516,6 +1529,8 @@ if (exactLeagueBadges[leagueConfig.key]) {
 
         function authErrorMessage(error) {
             const code = error?.code || '';
+            if (code === 'session_replaced') return 'Másik eszközön beléptél, ezért itt kijelentkeztettünk. Újbóli belépéssel ezen az eszközön folytathatod.';
+            if (code === 'session_check_unavailable') return 'A munkamenet ellenőrzése átmenetileg nem sikerült. Ellenőrizd az internetkapcsolatot, majd próbáld újra.';
             if (code === 'same_password') return 'Az új jelszó nem egyezhet meg a jelenlegivel. Adj meg egy másik jelszót.';
             if (['session_not_found', 'session_expired', 'otp_expired'].includes(code))
                 return 'A munkamenet vagy a visszaállító link lejárt. Kérj új jelszó-visszaállító levelet.';
@@ -1530,14 +1545,18 @@ if (exactLeagueBadges[leagueConfig.key]) {
             if (!supabaseClient) throw new Error('auth_unavailable');
             const { data, error } = await supabaseClient.auth.getSession();
             if (error) throw error;
+            if (!data.session) { webSessionGuard.clear(); return null; }
+            await webSessionGuard.ensure(data.session);
             return data.session;
         }
 
         function displaySignedIn(session) {
             const userId = typeof session?.user?.id === 'string' ? session.user.id : null;
-            if (userId !== accountUiUserId) {
+            const nextKey = window.FociSessionGuard.keyOf(session);
+            if (userId !== accountUiUserId || nextKey !== accountUiSessionKey) {
                 closeCheckoutExplainer(false);
                 accountUiUserId = userId;
+                accountUiSessionKey = nextKey;
                 accountUiEpoch++;
             }
             if (typeof handleAnalysisSessionChange === 'function') handleAnalysisSessionChange(session);
@@ -1597,6 +1616,7 @@ if (exactLeagueBadges[leagueConfig.key]) {
         }
 
         async function accountSubscription(session) {
+            await webSessionGuard.ensure(session);
             const { data, error } = await supabaseClient.from('subscriptions')
                 .select('status,trial_ends_at,current_period_end,stripe_subscription_id,stripe_customer_id,cancel_at_period_end')
                 .eq('user_id', session.user.id).maybeSingle();
@@ -1832,6 +1852,7 @@ if (exactLeagueBadges[leagueConfig.key]) {
                         session = login.data.session;
                     }
                 }
+                await webSessionGuard.ensure(session);
                 displaySignedIn(session);
                 creatingAccount = false;
                 if (await isSiteOwner(session)) {
@@ -1870,6 +1891,7 @@ if (exactLeagueBadges[leagueConfig.key]) {
                     password: document.getElementById('login-password').value
                 });
                 if (error) throw error;
+                await webSessionGuard.ensure(data.session);
                 displaySignedIn(data.session);
                 await openLoginModal();
             } catch (error) { authMessage('login-message', authErrorMessage(error), true); }
@@ -1879,7 +1901,7 @@ if (exactLeagueBadges[leagueConfig.key]) {
         async function handleLogout() {
             if (typeof clearProtectedAnalysis === 'function') clearProtectedAnalysis();
             try {
-                const { error } = await supabaseClient.auth.signOut();
+                const { error } = await supabaseClient.auth.signOut({ scope: 'local' });
                 if (error) throw error;
                 displaySignedIn(null);
                 closeLoginModal();
@@ -1966,11 +1988,33 @@ if (exactLeagueBadges[leagueConfig.key]) {
         }
 
         if (supabaseClient) {
+            webSessionGuard = window.FociSessionGuard.create(supabaseClient, {
+                onIdentityChange: session => {
+                    handleAnalysisSessionChange(session);
+                    const key = window.FociSessionGuard.keyOf(session);
+                    if (key !== accountUiSessionKey) { closeCheckoutExplainer(false); accountUiEpoch++; }
+                },
+                onUnverified: clearProtectedAnalysis,
+                onReplaced: () => {
+                    clearProtectedAnalysis();
+                    closeCheckoutExplainer(false);
+                    closeLoginModal();
+                    closeRegisterModal();
+                    displaySignedIn(null);
+                    const notice = document.getElementById('session-replaced-notice');
+                    notice.textContent = 'Másik eszközön beléptél, ezért itt kijelentkeztettünk. Újbóli belépéssel ezen az eszközön folytathatod.';
+                    notice.classList.remove('hidden');
+                }
+            });
             supabaseClient.auth.onAuthStateChange((event, session) => {
+                webSessionGuard.observe(session);
                 if (typeof handleAnalysisSessionChange === 'function') handleAnalysisSessionChange(session);
                 // Az auth callbackből nem hívunk új Supabase-műveletet.
-                setTimeout(() => {
+                setTimeout(async () => {
+                  try {
+                    if (session) await webSessionGuard.ensure(session);
                     displaySignedIn(session);
+                    if (session) document.getElementById('session-replaced-notice').classList.add('hidden');
                     if (event === 'SIGNED_OUT') recoveryReady = false;
                     if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session && ownerEntryRequested()) {
                         openLoginModal().catch(() => authMessage('login-message', 'A hozzáférés ellenőrzése nem sikerült. Próbáld újra.', true));
@@ -1979,6 +2023,7 @@ if (exactLeagueBadges[leagueConfig.key]) {
                         recoveryReady = true;
                         openRecoveryModal();
                     }
+                  } catch { clearProtectedAnalysis(); }
                 }, 0);
             });
         }
@@ -2027,4 +2072,5 @@ if (exactLeagueBadges[leagueConfig.key]) {
     </script>
 </body>
 </html>
+
 
