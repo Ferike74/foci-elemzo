@@ -1290,6 +1290,9 @@ if (exactLeagueBadges[leagueConfig.key]) {
         function sanitizeAnalysisHtml(value) {
             // Az AI által generált, adatbázisból érkező elemzés nem futtathat kódot.
             const parsed = new DOMParser().parseFromString(String(value || ''), 'text/html');
+            // A belső módszertani megjegyzések nem részei a publikus cikknek.
+            parsed.querySelectorAll('[data-strength-forecast-method], [data-restore-math-guard]')
+                .forEach(element => element.remove());
             const allowed = new Set(['DIV','SPAN','P','BR','HR','H2','H3','H4','H5','H6',
                 'STRONG','B','EM','I','U','S','UL','OL','LI','TABLE','THEAD','TBODY','TFOOT',
                 'TR','TH','TD','CAPTION','A','BLOCKQUOTE','PRE','CODE']);
